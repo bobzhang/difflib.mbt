@@ -38,10 +38,10 @@
 ///   )
 /// }
 /// ```
-pub struct Differ {
-  priv linejunk : ((String) -> Bool)?
-  priv charjunk : ((Char) -> Bool)?
-  priv autojunk : Bool
+struct Differ {
+  linejunk : ((String) -> Bool)?
+  charjunk : ((Char) -> Bool)?
+  autojunk : Bool
 }
 
 ///|

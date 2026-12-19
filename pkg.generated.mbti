@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/difflib"
 
 import {
@@ -36,15 +36,11 @@ pub(all) enum DiffFormat {
   Context
 }
 
-pub struct Differ {
-  // private fields
-}
+type Differ
 pub fn Differ::compare(Self, Array[String], Array[String]) -> Iter[String]
 pub fn Differ::new(linejunk? : (String) -> Bool, charjunk? : (Char) -> Bool, autojunk? : Bool) -> Self
 
-pub struct HtmlDiff {
-  // private fields
-}
+type HtmlDiff
 pub fn HtmlDiff::make_file(Self, Array[String], Array[String], fromdesc? : String, todesc? : String, context? : Bool, numlines? : Int32, charset? : String) -> String
 pub fn HtmlDiff::make_table(Self, Array[String], Array[String], fromdesc? : String, todesc? : String, context? : Bool, numlines? : Int32) -> String
 pub fn HtmlDiff::new(tabsize? : Int32, wrapcolumn? : Int32, linejunk? : (String) -> Bool, charjunk? : (Char) -> Bool, autojunk? : Bool) -> Self
@@ -66,9 +62,7 @@ pub(all) struct Opcode {
   j2 : Int32
 }
 
-pub struct SequenceMatcher[T] {
-  // private fields
-}
+type SequenceMatcher[T]
 pub fn[T] SequenceMatcher::bjunk(Self[T]) -> Array[T]
 pub fn[T] SequenceMatcher::bpopular(Self[T]) -> Array[T]
 pub fn[T : Hash + Eq] SequenceMatcher::find_longest_match(Self[T], alo? : Int32, ahi? : Int32, blo? : Int32, bhi? : Int32) -> Match

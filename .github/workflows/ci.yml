@@ -32,12 +32,16 @@ jobs:
       - name: moon check
         run: moon check --target all --deny-warn
 
-      - name: format and interface are up to date
+      - name: format check
+        shell: bash
+        run: moon fmt --check
+
+      - name: interface is up to date
+        if: matrix.moonbit == 'pre-release'
         shell: bash
         run: |
-          moon fmt
           moon info
-          git diff --exit-code
+          git diff --exit-code -- '*.mbti'
 
       - name: moon test (wasm-gc)
         run: moon test --target wasm-gc
