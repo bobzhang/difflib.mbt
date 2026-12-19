@@ -84,17 +84,17 @@ pub(all) struct Opcode {
 ///   )
 /// }
 /// ```
-pub struct SequenceMatcher[T] {
-  priv isjunk : ((T) -> Bool)?
-  priv autojunk : Bool
-  priv mut a : Array[T]
-  priv mut b : Array[T]
-  priv mut b2j : Map[T, Array[Int32]]
-  priv mut bjunk : Set[T]
-  priv mut bpopular : Set[T]
-  priv mut fullbcount : Map[T, Int32]?
-  priv mut matching_blocks : Array[Match]?
-  priv mut opcodes : Array[Opcode]?
+struct SequenceMatcher[T] {
+  isjunk : ((T) -> Bool)?
+  autojunk : Bool
+  mut a : Array[T]
+  mut b : Array[T]
+  mut b2j : Map[T, Array[Int32]]
+  mut bjunk : Set[T]
+  mut bpopular : Set[T]
+  mut fullbcount : Map[T, Int32]?
+  mut matching_blocks : Array[Match]?
+  mut opcodes : Array[Opcode]?
 }
 
 ///|

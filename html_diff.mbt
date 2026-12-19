@@ -29,12 +29,12 @@ pub fn HtmlDiff::reset_prefix_counter(value~ : Int32 = 0) -> Unit {
 ///   assert_true(table.contains("<span class=\"diff_add\">c</span>"))
 /// }
 /// ```
-pub struct HtmlDiff {
-  priv tabsize : Int32
-  priv wrapcolumn : Int32?
-  priv linejunk : ((String) -> Bool)?
-  priv charjunk : ((Char) -> Bool)?
-  priv autojunk : Bool
+struct HtmlDiff {
+  tabsize : Int32
+  wrapcolumn : Int32?
+  linejunk : ((String) -> Bool)?
+  charjunk : ((Char) -> Bool)?
+  autojunk : Bool
 }
 
 ///|
