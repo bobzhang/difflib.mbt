@@ -21,7 +21,7 @@
 ///     "  4. Complicated is better than complex.\n", "  5. Flat is better than nested.\n",
 ///   ]
 ///   inspect(
-///     @difflib.Differ::new().compare(text1, text2).join(""),
+///     @difflib.Differ().compare(text1, text2).join(""),
 ///     content=(
 ///       #|    1. Beautiful is better than ugly.
 ///       #|-   2. Explicit is better than implicit.
@@ -52,7 +52,7 @@ struct Differ {
 /// - `charjunk`: returns true iff a character is junk (e.g.
 ///   [is_character_junk]).
 /// - `autojunk`: the automatic junk heuristic of [SequenceMatcher].
-pub fn Differ::new(
+pub fn Differ::Differ(
   linejunk? : (String) -> Bool,
   charjunk? : (Char) -> Bool,
   autojunk~ : Bool = true,
@@ -73,7 +73,7 @@ pub fn Differ::new(
 /// # Example
 /// ```mbt check
 /// test {
-///   let delta = @difflib.Differ::new().compare(["one\n", "two\n", "three\n"], [
+///   let delta = @difflib.Differ().compare(["one\n", "two\n", "three\n"], [
 ///     "ore\n", "tree\n", "emu\n",
 ///   ])
 ///   inspect(
@@ -99,7 +99,7 @@ pub fn Differ::compare(
   b : Array[String],
 ) -> Iter[String] {
   deferred(() => {
-    let cruncher = SequenceMatcher::new(
+    let cruncher = SequenceMatcher(
       isjunk?=self.linejunk,
       a~,
       b~,
@@ -171,7 +171,7 @@ fn Differ::fancy_replace(
 ) -> Iter[String] {
   // Don't synch up unless the lines have a similarity score above cutoff.
   let cutoff = 0.74999
-  let cruncher : SequenceMatcher[Char] = SequenceMatcher::new(
+  let cruncher : SequenceMatcher[Char] = SequenceMatcher(
     isjunk?=self.charjunk,
     autojunk=self.autojunk,
   )
@@ -426,7 +426,7 @@ pub fn ndiff(
   charjunk~ : (Char) -> Bool = is_character_junk,
   autojunk~ : Bool = true,
 ) -> Iter[String] {
-  Differ::new(linejunk?, charjunk~, autojunk~).compare(a, b)
+  Differ(linejunk?, charjunk~, autojunk~).compare(a, b)
 }
 
 ///|

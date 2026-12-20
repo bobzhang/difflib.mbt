@@ -24,7 +24,7 @@ pub fn HtmlDiff::reset_prefix_counter(value~ : Int32 = 0) -> Unit {
 /// ```mbt check
 /// test {
 ///   @difflib.HtmlDiff::reset_prefix_counter()
-///   let table = @difflib.HtmlDiff::new().make_table(["a\n", "b\n"], ["a\n", "c\n"])
+///   let table = @difflib.HtmlDiff().make_table(["a\n", "b\n"], ["a\n", "c\n"])
 ///   assert_true(table.contains("<span class=\"diff_sub\">b</span>"))
 ///   assert_true(table.contains("<span class=\"diff_add\">c</span>"))
 /// }
@@ -46,7 +46,7 @@ struct HtmlDiff {
 ///   without bound).
 /// - `linejunk`, `charjunk`, `autojunk`: passed to [ndiff] (`charjunk`
 ///   defaults to [is_character_junk]).
-pub fn HtmlDiff::new(
+pub fn HtmlDiff::HtmlDiff(
   tabsize~ : Int32 = 8,
   wrapcolumn? : Int32,
   linejunk? : (String) -> Bool,
