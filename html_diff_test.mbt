@@ -1,9 +1,9 @@
 ///|
 test "html_diff matches CPython test_difflib_expect.html" {
   @difflib.HtmlDiff::reset_prefix_counter()
-  let i = @difflib.HtmlDiff::new()
-  let j = @difflib.HtmlDiff::new(tabsize=2)
-  let k = @difflib.HtmlDiff::new(wrapcolumn=14)
+  let i = @difflib.HtmlDiff()
+  let j = @difflib.HtmlDiff(tabsize=2)
+  let k = @difflib.HtmlDiff(wrapcolumn=14)
   let full = i.make_file(
     patch_f1a,
     patch_t1a,

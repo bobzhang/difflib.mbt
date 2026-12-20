@@ -75,7 +75,7 @@ test "TestOutputFormat.test_range_format_context" {
 
 ///|
 test "Differ._fancy_replace doctest" {
-  let out = Differ::new().fancy_replace(
+  let out = Differ().fancy_replace(
     ["abcDefghiJkl\n"],
     0,
     1,

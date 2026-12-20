@@ -37,13 +37,13 @@ pub(all) enum DiffFormat {
 }
 
 type Differ
+pub fn Differ::Differ(linejunk? : (String) -> Bool, charjunk? : (Char) -> Bool, autojunk? : Bool) -> Self
 pub fn Differ::compare(Self, Array[String], Array[String]) -> Iter[String]
-pub fn Differ::new(linejunk? : (String) -> Bool, charjunk? : (Char) -> Bool, autojunk? : Bool) -> Self
 
 type HtmlDiff
+pub fn HtmlDiff::HtmlDiff(tabsize? : Int32, wrapcolumn? : Int32, linejunk? : (String) -> Bool, charjunk? : (Char) -> Bool, autojunk? : Bool) -> Self
 pub fn HtmlDiff::make_file(Self, Array[String], Array[String], fromdesc? : String, todesc? : String, context? : Bool, numlines? : Int32, charset? : String) -> String
 pub fn HtmlDiff::make_table(Self, Array[String], Array[String], fromdesc? : String, todesc? : String, context? : Bool, numlines? : Int32) -> String
-pub fn HtmlDiff::new(tabsize? : Int32, wrapcolumn? : Int32, linejunk? : (String) -> Bool, charjunk? : (Char) -> Bool, autojunk? : Bool) -> Self
 pub fn HtmlDiff::reset_prefix_counter(value? : Int32) -> Unit
 
 #derive(Compare, Eq, @debug.Debug, @json.ToJson)
@@ -63,13 +63,13 @@ pub(all) struct Opcode {
 }
 
 type SequenceMatcher[T]
+pub fn[T : Hash + Eq] SequenceMatcher::SequenceMatcher(isjunk? : (T) -> Bool, a? : Array[T], b? : Array[T], autojunk? : Bool) -> Self[T]
 pub fn[T] SequenceMatcher::bjunk(Self[T]) -> Array[T]
 pub fn[T] SequenceMatcher::bpopular(Self[T]) -> Array[T]
 pub fn[T : Hash + Eq] SequenceMatcher::find_longest_match(Self[T], alo? : Int32, ahi? : Int32, blo? : Int32, bhi? : Int32) -> Match
 pub fn[T : Hash + Eq] SequenceMatcher::get_grouped_opcodes(Self[T], n? : Int32) -> Iter[Array[Opcode]]
 pub fn[T : Hash + Eq] SequenceMatcher::get_matching_blocks(Self[T]) -> Array[Match]
 pub fn[T : Hash + Eq] SequenceMatcher::get_opcodes(Self[T]) -> Array[Opcode]
-pub fn[T : Hash + Eq] SequenceMatcher::new(isjunk? : (T) -> Bool, a? : Array[T], b? : Array[T], autojunk? : Bool) -> Self[T]
 pub fn[T : Hash + Eq] SequenceMatcher::quick_ratio(Self[T]) -> Double
 pub fn[T : Hash + Eq] SequenceMatcher::ratio(Self[T]) -> Double
 pub fn[T] SequenceMatcher::real_quick_ratio(Self[T]) -> Double

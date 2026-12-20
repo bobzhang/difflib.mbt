@@ -58,7 +58,7 @@ pub fn get_close_matches(
     raise ValueError("cutoff must be in [0.0, 1.0]: \{py_float_repr(cutoff)}")
   }
   let result : Array[(Double, String)] = []
-  let s : SequenceMatcher[Char] = SequenceMatcher::new(autojunk~)
+  let s : SequenceMatcher[Char] = SequenceMatcher(autojunk~)
   s.set_seq2(word.to_array())
   for x in possibilities {
     s.set_seq1(x.to_array())

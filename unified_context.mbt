@@ -104,7 +104,7 @@ pub fn unified_diff(
   check_context_size(n)
   let t = if color { color_theme } else { no_color_theme }
   deferred(() => {
-    let groups = SequenceMatcher::new(a~, b~, autojunk~).get_grouped_opcodes(n~)
+    let groups = SequenceMatcher(a~, b~, autojunk~).get_grouped_opcodes(n~)
     groups
     .mapi((index, group) => {
       let header : Iter[String] = if index == 0 {
@@ -232,7 +232,7 @@ pub fn context_diff(
 ) -> Iter[String] {
   check_context_size(n)
   deferred(() => {
-    let groups = SequenceMatcher::new(a~, b~, autojunk~).get_grouped_opcodes(n~)
+    let groups = SequenceMatcher(a~, b~, autojunk~).get_grouped_opcodes(n~)
     groups
     .mapi((index, group) => {
       let header : Iter[String] = if index == 0 {

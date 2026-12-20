@@ -21,7 +21,7 @@ fn approx_eq(x : Double, y : Double, places : Int32) -> Bool {
 
 ///|
 test "TestWithAscii.test_one_insert" {
-  let sm = @difflib.SequenceMatcher::new(
+  let sm = @difflib.SequenceMatcher(
     a=chars("b".repeat(100)),
     b=chars("a" + "b".repeat(100)),
   )
@@ -34,7 +34,7 @@ test "TestWithAscii.test_one_insert" {
     ),
   )
   assert_true(sm.bpopular().is_empty())
-  let sm = @difflib.SequenceMatcher::new(
+  let sm = @difflib.SequenceMatcher(
     a=chars("b".repeat(100)),
     b=chars("b".repeat(50) + "a" + "b".repeat(50)),
   )
@@ -52,7 +52,7 @@ test "TestWithAscii.test_one_insert" {
 
 ///|
 test "TestWithAscii.test_one_delete" {
-  let sm = @difflib.SequenceMatcher::new(
+  let sm = @difflib.SequenceMatcher(
     a=chars("a".repeat(40) + "c" + "b".repeat(40)),
     b=chars("a".repeat(40) + "b".repeat(40)),
   )
@@ -69,7 +69,7 @@ test "TestWithAscii.test_one_delete" {
 
 ///|
 test "TestWithAscii.test_opcode_caching" {
-  let sm = @difflib.SequenceMatcher::new(
+  let sm = @difflib.SequenceMatcher(
     a=chars("b".repeat(100)),
     b=chars("a" + "b".repeat(100)),
   )
@@ -87,19 +87,19 @@ test "TestWithAscii.test_opcode_caching" {
 
 ///|
 test "TestWithAscii.test_bjunk" {
-  let sm = @difflib.SequenceMatcher::new(
+  let sm = @difflib.SequenceMatcher(
     isjunk=x => x == ' ',
     a=chars("a".repeat(40) + "b".repeat(40)),
     b=chars("a".repeat(44) + "b".repeat(40)),
   )
   debug_inspect(sm.bjunk(), content="[]")
-  let sm = @difflib.SequenceMatcher::new(
+  let sm = @difflib.SequenceMatcher(
     isjunk=x => x == ' ',
     a=chars("a".repeat(40) + "b".repeat(40)),
     b=chars("a".repeat(44) + "b".repeat(40) + " ".repeat(20)),
   )
   debug_inspect(sm.bjunk(), content="[' ']")
-  let sm = @difflib.SequenceMatcher::new(
+  let sm = @difflib.SequenceMatcher(
     isjunk=x => x == ' ' || x == 'b',
     a=chars("a".repeat(40) + "b".repeat(40)),
     b=chars("a".repeat(44) + "b".repeat(40) + " ".repeat(20)),
@@ -115,11 +115,11 @@ test "TestAutojunk.test_one_insert_homogenous_sequence" {
   // of length 200+
   let seq1 = chars("b".repeat(200))
   let seq2 = chars("a" + "b".repeat(200))
-  let sm = @difflib.SequenceMatcher::new(a=seq1, b=seq2)
+  let sm = @difflib.SequenceMatcher(a=seq1, b=seq2)
   assert_true(approx_eq(sm.ratio(), 0.0, 3))
   debug_inspect(sm.bpopular(), content="['b']")
   // Now turn the heuristic off
-  let sm = @difflib.SequenceMatcher::new(a=seq1, b=seq2, autojunk=false)
+  let sm = @difflib.SequenceMatcher(a=seq1, b=seq2, autojunk=false)
   assert_true(approx_eq(sm.ratio(), 0.9975, 3))
   debug_inspect(sm.bpopular(), content="[]")
 }
@@ -151,10 +151,10 @@ test "TestAutojunk.test_differ_and_ndiff" {
     Array::make(50, "x\n")
   let lines2 = ["a\n", "b\n", "c\n"] + Array::make(250, "x\n")
   // Line-level autojunk propagation
-  let res_true = @difflib.Differ::new(autojunk=true)
+  let res_true = @difflib.Differ(autojunk=true)
     .compare(lines1, lines2)
     .to_array()
-  let res_false = @difflib.Differ::new(autojunk=false)
+  let res_false = @difflib.Differ(autojunk=false)
     .compare(lines1, lines2)
     .to_array()
   assert_not_eq(res_true, res_false)
@@ -166,10 +166,10 @@ test "TestAutojunk.test_differ_and_ndiff" {
   // Character-level autojunk propagation in Differ (fancy_replace)
   let line1 = "x".repeat(200) + "abc" + "x".repeat(50) + "\n"
   let line2 = "abc" + "x".repeat(250) + "\n"
-  let fancy_true = @difflib.Differ::new(autojunk=true)
+  let fancy_true = @difflib.Differ(autojunk=true)
     .compare([line1], [line2])
     .to_array()
-  let fancy_false = @difflib.Differ::new(autojunk=false)
+  let fancy_false = @difflib.Differ(autojunk=false)
     .compare([line1], [line2])
     .to_array()
   assert_not_eq(fancy_true, fancy_false)
@@ -198,23 +198,16 @@ test "TestAutojunk.test_htmldiff" {
     Array::make(50, "x\n")
   let lines2 = ["a\n", "b\n", "c\n"] + Array::make(250, "x\n")
   @difflib.HtmlDiff::reset_prefix_counter()
-  let html_true = @difflib.HtmlDiff::new(autojunk=true).make_file(
-    lines1, lines2,
-  )
+  let html_true = @difflib.HtmlDiff(autojunk=true).make_file(lines1, lines2)
   @difflib.HtmlDiff::reset_prefix_counter()
-  let html_false = @difflib.HtmlDiff::new(autojunk=false).make_file(
-    lines1, lines2,
-  )
+  let html_false = @difflib.HtmlDiff(autojunk=false).make_file(lines1, lines2)
   assert_not_eq(html_true, html_false)
 }
 
 ///|
 test "TestSFbugs.test_ratio_for_null_seqn" {
   // Check clearing of SF bug 763023
-  let s : @difflib.SequenceMatcher[Int32] = @difflib.SequenceMatcher::new(
-    a=[],
-    b=[],
-  )
+  let s : @difflib.SequenceMatcher[Int32] = @difflib.SequenceMatcher(a=[], b=[])
   inspect(s.ratio(), content="1")
   inspect(s.quick_ratio(), content="1")
   inspect(s.real_quick_ratio(), content="1")
@@ -223,10 +216,7 @@ test "TestSFbugs.test_ratio_for_null_seqn" {
 ///|
 test "TestSFbugs.test_comparing_empty_lists" {
   // Check fix for bug #979794
-  let s : @difflib.SequenceMatcher[String] = @difflib.SequenceMatcher::new(
-    a=[],
-    b=[],
-  )
+  let s : @difflib.SequenceMatcher[String] = @difflib.SequenceMatcher(a=[], b=[])
   assert_true(s.get_grouped_opcodes().to_array().is_empty())
   assert_true(@difflib.unified_diff([], []).to_array().is_empty())
 }
@@ -234,7 +224,7 @@ test "TestSFbugs.test_comparing_empty_lists" {
 ///|
 test "TestSFbugs.test_matching_blocks_cache" {
   // Issue #21635
-  let s = @difflib.SequenceMatcher::new(a=chars("abxcd"), b=chars("abcd"))
+  let s = @difflib.SequenceMatcher(a=chars("abxcd"), b=chars("abcd"))
   let _ = s.get_matching_blocks()
   let second = s.get_matching_blocks()
   assert_eq(second[0].size, 2)
@@ -245,7 +235,7 @@ test "TestSFbugs.test_matching_blocks_cache" {
 ///|
 test "TestSFbugs.test_added_tab_hint" {
   // Check fix for bug #1488943
-  let diff = @difflib.Differ::new()
+  let diff = @difflib.Differ()
     .compare(["\tI am a buggy"], ["\t\tI am a bug"])
     .to_array()
   assert_eq(diff[0], "- \tI am a buggy")
@@ -256,7 +246,7 @@ test "TestSFbugs.test_added_tab_hint" {
 
 ///|
 test "TestSFbugs.test_hint_indented_properly_with_tabs" {
-  let diff = @difflib.Differ::new()
+  let diff = @difflib.Differ()
     .compare(["\t \t \t^"], ["\t \t \t^\n"])
     .to_array()
   assert_eq(diff[0], "- \t \t \t^")
@@ -282,19 +272,19 @@ test "TestSFpatches.test_recursion_limit" {
       "V:B:\{i}"
     }
   })
-  let ops = @difflib.SequenceMatcher::new(a=old, b=new).get_opcodes()
+  let ops = @difflib.SequenceMatcher(a=old, b=new).get_opcodes()
   assert_eq(ops.length(), limit * 2)
 }
 
 ///|
 test "TestSFpatches.test_make_file_default_charset" {
-  let output = @difflib.HtmlDiff::new().make_file(patch_from1, patch_to1)
+  let output = @difflib.HtmlDiff().make_file(patch_from1, patch_to1)
   assert_true(output.contains("charset=\"utf-8\""))
 }
 
 ///|
 test "TestSFpatches.test_make_file_iso88591_charset" {
-  let output = @difflib.HtmlDiff::new().make_file(
+  let output = @difflib.HtmlDiff().make_file(
     patch_from1,
     patch_to1,
     charset="iso-8859-1",
@@ -304,7 +294,7 @@ test "TestSFpatches.test_make_file_iso88591_charset" {
 
 ///|
 test "TestSFpatches.test_make_file_usascii_charset_with_nonascii_input" {
-  let output = @difflib.HtmlDiff::new().make_file(
+  let output = @difflib.HtmlDiff().make_file(
     patch_nonascii_from1,
     patch_nonascii_to1,
     charset="us-ascii",
@@ -323,7 +313,7 @@ test "TestSFpatches.test_strip_trailing_newlines_before_diff" {
   let to_lines = [
     "Line 1: no newline after", "Line 2: one newline after", "Line 3: several newlines after",
   ]
-  let output = @difflib.HtmlDiff::new().make_table(from_lines, to_lines)
+  let output = @difflib.HtmlDiff().make_table(from_lines, to_lines)
   // we (currently) expect no line change, so all equal
   assert_false(output.contains("class=\"diff_add\""))
   assert_false(output.contains("class=\"diff_chg\""))
@@ -341,7 +331,7 @@ test "TestDiffer.test_close_matches_aligned" {
   let a = ["cat\n", "dog\n", "close match 1\n", "close match 2\n"]
   let b = ["close match 3\n", "close match 4\n", "kitten\n", "puppy\n"]
   debug_inspect(
-    @difflib.Differ::new().compare(a, b).to_array(),
+    @difflib.Differ().compare(a, b).to_array(),
     content=(
       #|[
       #|  "- cat\n",
@@ -364,7 +354,7 @@ test "TestDiffer.test_close_matches_aligned" {
 ///|
 test "TestDiffer.test_one_insert" {
   debug_inspect(
-    @difflib.Differ::new().compare(["b", "b"], ["a", "b", "b"]).to_array(),
+    @difflib.Differ().compare(["b", "b"], ["a", "b", "b"]).to_array(),
     content=(
       #|["+ a", "  b", "  b"]
     ),
@@ -374,7 +364,7 @@ test "TestDiffer.test_one_insert" {
 ///|
 test "TestDiffer.test_one_delete" {
   debug_inspect(
-    @difflib.Differ::new().compare(["a", "b", "b"], ["b", "b"]).to_array(),
+    @difflib.Differ().compare(["a", "b", "b"], ["b", "b"]).to_array(),
     content=(
       #|["- a", "  b", "  b"]
     ),
@@ -616,7 +606,7 @@ fn slice(s : String, start : Int32, end : Int32) -> String {
 test "TestFindLongest.test_default_args" {
   let a = "foo bar"
   let b = "foo baz bar"
-  let sm = @difflib.SequenceMatcher::new(a=chars(a), b=chars(b))
+  let sm = @difflib.SequenceMatcher(a=chars(a), b=chars(b))
   let m = sm.find_longest_match()
   assert_eq((m.a, m.b, m.size), (0, 0, 6))
   assert_eq(slice(a, m.a, m.a + m.size), slice(b, m.b, m.b + m.size))
@@ -641,7 +631,7 @@ test "TestFindLongest.test_default_args" {
 test "TestFindLongest.test_longest_match_with_popular_chars" {
   let a = "dabcd"
   let b = "d".repeat(100) + "abc" + "d".repeat(100) // length over 200 so popular used
-  let sm = @difflib.SequenceMatcher::new(a=chars(a), b=chars(b))
+  let sm = @difflib.SequenceMatcher(a=chars(a), b=chars(b))
   let m = sm.find_longest_match(alo=0, ahi=a.length(), blo=0, bhi=b.length())
   assert_eq((m.a, m.b, m.size), (0, 99, 5))
   assert_eq(slice(a, m.a, m.a + m.size), slice(b, m.b, m.b + m.size))
@@ -702,9 +692,7 @@ test "get_grouped_opcodes doctest" {
     ignore(b.remove(23)) // Make a deletion
   }
   b[30] = b[30] + "y" // Make another replacement
-  let groups = @difflib.SequenceMatcher::new(a~, b~)
-    .get_grouped_opcodes()
-    .to_array()
+  let groups = @difflib.SequenceMatcher(a~, b~).get_grouped_opcodes().to_array()
   inspect(
     groups.map(opcodes_text).join("\n--\n"),
     content=(
@@ -727,17 +715,17 @@ test "get_grouped_opcodes doctest" {
 
 ///|
 test "set_seq1 / set_seq2 doctests" {
-  let s = @difflib.SequenceMatcher::new()
+  let s = @difflib.SequenceMatcher()
   s.set_seqs(chars("abcd"), chars("bcde"))
   inspect(s.ratio(), content="0.75")
-  let s = @difflib.SequenceMatcher::new(a=chars("abcd"), b=chars("bcde"))
+  let s = @difflib.SequenceMatcher(a=chars("abcd"), b=chars("bcde"))
   inspect(s.ratio(), content="0.75")
   s.set_seq1(chars("bcde"))
   inspect(s.ratio(), content="1")
-  let s = @difflib.SequenceMatcher::new(a=chars("abcd"), b=chars("bcde"))
+  let s = @difflib.SequenceMatcher(a=chars("abcd"), b=chars("bcde"))
   s.set_seq2(chars("abcd"))
   inspect(s.ratio(), content="1")
-  let s = @difflib.SequenceMatcher::new(a=chars("ab"), b=chars("c"))
+  let s = @difflib.SequenceMatcher(a=chars("ab"), b=chars("c"))
   debug_inspect(
     s.find_longest_match(alo=0, ahi=2, blo=0, bhi=1),
     content="{ a: 0, b: 0, size: 0 }",
@@ -747,7 +735,7 @@ test "set_seq1 / set_seq2 doctests" {
 ///|
 test "panic get_grouped_opcodes rejects negative n" {
   ignore(
-    @difflib.SequenceMatcher::new(a=['a'], b=['b'])
+    @difflib.SequenceMatcher(a=['a'], b=['b'])
     .get_grouped_opcodes(n=-1)
     .to_array(),
   )
@@ -765,19 +753,19 @@ test "panic context_diff rejects negative n" {
 
 ///|
 test "panic HtmlDiff rejects negative wrapcolumn" {
-  ignore(@difflib.HtmlDiff::new(wrapcolumn=-1))
+  ignore(@difflib.HtmlDiff(wrapcolumn=-1))
 }
 
 ///|
 test "panic HtmlDiff rejects negative numlines" {
-  ignore(@difflib.HtmlDiff::new().make_table(["a"], ["b"], numlines=-1))
+  ignore(@difflib.HtmlDiff().make_table(["a"], ["b"], numlines=-1))
 }
 
 ///|
 test "HtmlDiff zero wrapcolumn disables wrapping" {
   @difflib.HtmlDiff::reset_prefix_counter()
-  let wrapped = @difflib.HtmlDiff::new(wrapcolumn=0).make_table(["abc"], ["abd"])
+  let wrapped = @difflib.HtmlDiff(wrapcolumn=0).make_table(["abc"], ["abd"])
   @difflib.HtmlDiff::reset_prefix_counter()
-  let plain = @difflib.HtmlDiff::new().make_table(["abc"], ["abd"])
+  let plain = @difflib.HtmlDiff().make_table(["abc"], ["abd"])
   assert_eq(wrapped, plain)
 }

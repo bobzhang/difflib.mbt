@@ -91,7 +91,7 @@ fn check_matcher(case_ : Json) -> Unit raise {
   let b = str_field(case_, "b").to_array()
   let isjunk = char_junk(str_field(case_, "junk"))
   let autojunk = bool_field(case_, "autojunk")
-  let s = @difflib.SequenceMatcher::new(isjunk?, a~, b~, autojunk~)
+  let s = @difflib.SequenceMatcher(isjunk?, a~, b~, autojunk~)
   if field(case_, "lm_args") is Array([alo, ahi, blo, bhi]) {
     let m = s.find_longest_match(
       alo=int_of(alo),
@@ -113,7 +113,7 @@ fn check_matcher(case_ : Json) -> Unit raise {
   )
   assert_eq(show_opcodes(s.get_opcodes()), opcodes_of(field(case_, "opcodes")))
   guard field(case_, "grouped") is Array(groups) else { fail("bad grouped") }
-  let fresh = @difflib.SequenceMatcher::new(isjunk?, a~, b~, autojunk~)
+  let fresh = @difflib.SequenceMatcher(isjunk?, a~, b~, autojunk~)
   assert_eq(
     fresh
     .get_grouped_opcodes(n=int_field(case_, "n"))
@@ -146,7 +146,7 @@ fn check_lines(case_ : Json) -> Unit raise {
   let nd = @difflib.ndiff(a, b, linejunk?, charjunk~, autojunk~).to_array()
   assert_eq(nd, strings_field(case_, "ndiff"))
   assert_eq(
-    @difflib.Differ::new(autojunk~).compare(a, b).to_array(),
+    @difflib.Differ(autojunk~).compare(a, b).to_array(),
     strings_field(case_, "differ_plain"),
   )
   assert_eq(
@@ -207,7 +207,7 @@ fn check_html(case_ : Json) -> Unit raise {
     "is_line_junk" => Some(@difflib.is_line_junk)
     _ => None
   }
-  let h = @difflib.HtmlDiff::new(
+  let h = @difflib.HtmlDiff(
     tabsize=int_field(case_, "tabsize"),
     wrapcolumn?,
     linejunk?,
@@ -257,7 +257,7 @@ fn check_close(case_ : Json) -> Unit raise {
 ///|
 fn check_stateful(case_ : Json) -> Unit raise {
   let isjunk = char_junk(str_field(case_, "junk"))
-  let s = @difflib.SequenceMatcher::new(
+  let s = @difflib.SequenceMatcher(
     isjunk?,
     a=str_field(case_, "a").to_array(),
     b=str_field(case_, "b").to_array(),
@@ -338,7 +338,7 @@ fn check_items(case_ : Json) -> Unit raise {
     "is_line_junk" => Some(@difflib.is_line_junk)
     _ => None
   }
-  let s = @difflib.SequenceMatcher::new(
+  let s = @difflib.SequenceMatcher(
     isjunk?,
     a=strings_field(case_, "a"),
     b=strings_field(case_, "b"),
@@ -440,7 +440,7 @@ fn codes_list(j : Json) -> Array[String] {
 fn check_surrogate(case_ : Json) -> Unit raise {
   let sa = from_codes(field(case_, "sa"))
   let sb = from_codes(field(case_, "sb"))
-  let m = @difflib.SequenceMatcher::new(a=sa.to_array(), b=sb.to_array())
+  let m = @difflib.SequenceMatcher(a=sa.to_array(), b=sb.to_array())
   assert_eq(show_opcodes(m.get_opcodes()), opcodes_of(field(case_, "opcodes")))
   assert_eq(m.ratio(), num_field(case_, "ratio"))
   let a = codes_list(field(case_, "a"))
@@ -458,16 +458,12 @@ fn check_surrogate(case_ : Json) -> Unit raise {
   }
   @difflib.HtmlDiff::reset_prefix_counter()
   assert_eq(
-    @difflib.HtmlDiff::new(wrapcolumn?).make_table(a, b),
+    @difflib.HtmlDiff(wrapcolumn?).make_table(a, b),
     from_codes(field(case_, "table")),
   )
   @difflib.HtmlDiff::reset_prefix_counter()
   assert_eq(
-    @difflib.HtmlDiff::new().make_file(
-      a,
-      b,
-      charset=str_field(case_, "charset"),
-    ),
+    @difflib.HtmlDiff().make_file(a, b, charset=str_field(case_, "charset")),
     from_codes(field(case_, "file")),
   )
 }

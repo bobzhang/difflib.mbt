@@ -23,15 +23,15 @@ It is ported from CPython's `Lib/difflib.py` (main branch, commit
 
 | Python                                   | MoonBit                                                    |
 | ---------------------------------------- | ---------------------------------------------------------- |
-| `SequenceMatcher(isjunk, a, b, autojunk)` | `SequenceMatcher::new(isjunk?, a?, b?, autojunk?)` (generic over `T : Hash + Eq`) |
+| `SequenceMatcher(isjunk, a, b, autojunk)` | `SequenceMatcher(isjunk?, a?, b?, autojunk?)` (generic over `T : Hash + Eq`) |
 | `Match(a, b, size)`                       | `Match { a, b, size }`                                     |
 | opcode tuples `(tag, i1, i2, j1, j2)`     | `Opcode { tag : Tag, i1, i2, j1, j2 }`                     |
 | `get_close_matches(word, poss, n, cutoff)` | `get_close_matches(word, poss, n?, cutoff?, autojunk?)`   |
-| `Differ(linejunk, charjunk).compare(a, b)` | `Differ::new(linejunk?, charjunk?).compare(a, b)`        |
+| `Differ(linejunk, charjunk).compare(a, b)` | `Differ(linejunk?, charjunk?).compare(a, b)`        |
 | `ndiff`, `restore`                        | `ndiff`, `restore`                                         |
 | `unified_diff`, `context_diff`            | `unified_diff`, `context_diff`                             |
 | `diff_bytes(unified_diff, ...)`           | `diff_bytes(Unified, ...)` / `diff_bytes(Context, ...)`    |
-| `HtmlDiff(...).make_file / make_table`    | `HtmlDiff::new(...).make_file / make_table`                |
+| `HtmlDiff(...).make_file / make_table`    | `HtmlDiff(...).make_file / make_table`                |
 | `IS_LINE_JUNK`, `IS_CHARACTER_JUNK`       | `is_line_junk`, `is_character_junk`                        |
 | `ValueError`                              | `DiffError::ValueError(message)` (same messages)           |
 
@@ -54,10 +54,7 @@ an `Array` or a `String`.
 ```mbt check
 ///|
 test "sequence matcher" {
-  let s = @difflib.SequenceMatcher::new(
-    a="qabxcd".to_array(),
-    b="abycdf".to_array(),
-  )
+  let s = @difflib.SequenceMatcher(a="qabxcd".to_array(), b="abycdf".to_array())
   inspect(
     s
     .get_opcodes()
@@ -152,7 +149,7 @@ test "close matches" {
 ```mbt check
 ///|
 test "html diff" {
-  let html = @difflib.HtmlDiff::new(wrapcolumn=40).make_file(
+  let html = @difflib.HtmlDiff(wrapcolumn=40).make_file(
     ["a\n", "b\n"],
     ["a\n", "c\n"],
     fromdesc="old",

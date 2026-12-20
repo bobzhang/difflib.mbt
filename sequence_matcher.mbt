@@ -66,7 +66,7 @@ pub(all) struct Opcode {
 /// # Example
 /// ```mbt check
 /// test {
-///   let s = @difflib.SequenceMatcher::new(
+///   let s = @difflib.SequenceMatcher(
 ///     isjunk=c => c == ' ',
 ///     a="private Thread currentThread;".to_array(),
 ///     b="private volatile Thread currentThread;".to_array(),
@@ -106,7 +106,7 @@ struct SequenceMatcher[T] {
 /// - `autojunk`: enables the "popular element" heuristic: when `b` has at
 ///   least 200 elements, elements occurring more than `1% + 1` times are
 ///   treated as junk.
-pub fn[T : Hash + Eq] SequenceMatcher::new(
+pub fn[T : Hash + Eq] SequenceMatcher::SequenceMatcher(
   isjunk? : (T) -> Bool,
   a~ : Array[T] = [],
   b~ : Array[T] = [],
@@ -242,12 +242,12 @@ pub fn[T] SequenceMatcher::bpopular(self : SequenceMatcher[T]) -> Array[T] {
 /// # Example
 /// ```mbt check
 /// test {
-///   let s = @difflib.SequenceMatcher::new(
+///   let s = @difflib.SequenceMatcher(
 ///     a=" abcd".to_array(),
 ///     b="abcd abcd".to_array(),
 ///   )
 ///   debug_inspect(s.find_longest_match(), content="{ a: 0, b: 4, size: 5 }")
-///   let s = @difflib.SequenceMatcher::new(
+///   let s = @difflib.SequenceMatcher(
 ///     isjunk=c => c == ' ',
 ///     a=" abcd".to_array(),
 ///     b="abcd abcd".to_array(),
@@ -343,10 +343,7 @@ pub fn[T : Hash + Eq] SequenceMatcher::find_longest_match(
 /// # Example
 /// ```mbt check
 /// test {
-///   let s = @difflib.SequenceMatcher::new(
-///     a="abxcd".to_array(),
-///     b="abcd".to_array(),
-///   )
+///   let s = @difflib.SequenceMatcher(a="abxcd".to_array(), b="abcd".to_array())
 ///   debug_inspect(
 ///     s.get_matching_blocks(),
 ///     content=(
@@ -424,7 +421,7 @@ pub fn[T : Hash + Eq] SequenceMatcher::get_matching_blocks(
 /// test {
 ///   let a = "qabxcd"
 ///   let b = "abycdf"
-///   let s = @difflib.SequenceMatcher::new(a=a.to_array(), b=b.to_array())
+///   let s = @difflib.SequenceMatcher(a=a.to_array(), b=b.to_array())
 ///   let lines = s
 ///     .get_opcodes()
 ///     .map(op => "\{op.tag} a[\{op.i1}:\{op.i2}] b[\{op.j1}:\{op.j2}]")
@@ -496,7 +493,7 @@ pub fn[T : Hash + Eq] SequenceMatcher::get_opcodes(
 ///     b.remove(23) |> ignore // Make a deletion
 ///   }
 ///   b[30] = b[30] + "y" // Make another replacement
-///   let groups = @difflib.SequenceMatcher::new(a~, b~).get_grouped_opcodes()
+///   let groups = @difflib.SequenceMatcher(a~, b~).get_grouped_opcodes()
 ///   inspect(
 ///     groups
 ///     .map(g => {
@@ -634,10 +631,7 @@ fn calculate_ratio(matches : Int32, length : Int32) -> Double {
 /// # Example
 /// ```mbt check
 /// test {
-///   let s = @difflib.SequenceMatcher::new(
-///     a="abcd".to_array(),
-///     b="bcde".to_array(),
-///   )
+///   let s = @difflib.SequenceMatcher(a="abcd".to_array(), b="bcde".to_array())
 ///   inspect(s.ratio(), content="0.75")
 ///   inspect(s.quick_ratio(), content="0.75")
 ///   inspect(s.real_quick_ratio(), content="1")

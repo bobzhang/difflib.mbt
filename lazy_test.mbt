@@ -7,9 +7,7 @@ test "no work happens before the first line is pulled" {
     calls.val += 1
     false
   }
-  let delta = @difflib.Differ::new(linejunk~).compare(["a\n", "b\n"], [
-    "a\n", "c\n",
-  ])
+  let delta = @difflib.Differ(linejunk~).compare(["a\n", "b\n"], ["a\n", "c\n"])
   let ndiff = @difflib.ndiff(["a\n"], ["b\n"], linejunk~)
   assert_eq(calls.val, 0)
   assert_eq(delta.next(), Some("  a\n"))
@@ -62,7 +60,7 @@ test "generators are single-pass, like Python's" {
   let diff = @difflib.unified_diff(["a"], ["b"], lineterm="")
   assert_eq(diff.count(), 5)
   assert_eq(diff.count(), 0)
-  let groups = @difflib.SequenceMatcher::new(a=['a', 'b'], b=['a', 'c']).get_grouped_opcodes()
+  let groups = @difflib.SequenceMatcher(a=['a', 'b'], b=['a', 'c']).get_grouped_opcodes()
   assert_eq(groups.to_array().length(), 1)
   assert_eq(groups.to_array().length(), 0)
 }
@@ -81,7 +79,7 @@ test "input lines replaced mid-iteration are seen like in Python" {
   // input line, then consume the rest.
   let a = ["zzzz\n", "abcdX\n"]
   let b = ["abcdY\n"]
-  let delta = @difflib.Differ::new().compare(a, b)
+  let delta = @difflib.Differ().compare(a, b)
   let first = delta.next()
   a[1] = "xxxxx\n"
   debug_inspect(
@@ -122,7 +120,7 @@ test "get_grouped_opcodes yields one group per pull" {
   for k in 0..<10 {
     b[k * 20] = -1
   }
-  let groups = @difflib.SequenceMatcher::new(a~, b~).get_grouped_opcodes()
+  let groups = @difflib.SequenceMatcher(a~, b~).get_grouped_opcodes()
   let first = groups.next().unwrap()
   assert_eq(first[0], { tag: Replace, i1: 0, i2: 1, j1: 0, j2: 1, })
   assert_eq(groups.count(), 9)
