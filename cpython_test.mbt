@@ -733,7 +733,8 @@ test "set_seq1 / set_seq2 doctests" {
 }
 
 ///|
-test "panic get_grouped_opcodes rejects negative n" {
+#panic
+test "get_grouped_opcodes rejects negative n" {
   ignore(
     @difflib.SequenceMatcher(a=['a'], b=['b'])
     .get_grouped_opcodes(n=-1)
@@ -742,22 +743,26 @@ test "panic get_grouped_opcodes rejects negative n" {
 }
 
 ///|
-test "panic unified_diff rejects negative n" {
+#panic
+test "unified_diff rejects negative n" {
   ignore(@difflib.unified_diff(["a"], ["b"], n=-2).to_array())
 }
 
 ///|
-test "panic context_diff rejects negative n" {
+#panic
+test "context_diff rejects negative n" {
   ignore(@difflib.context_diff(["a"], ["b"], n=-2).to_array())
 }
 
 ///|
-test "panic HtmlDiff rejects negative wrapcolumn" {
+#panic
+test "HtmlDiff rejects negative wrapcolumn" {
   ignore(@difflib.HtmlDiff(wrapcolumn=-1))
 }
 
 ///|
-test "panic HtmlDiff rejects negative numlines" {
+#panic
+test "HtmlDiff rejects negative numlines" {
   ignore(@difflib.HtmlDiff().make_table(["a"], ["b"], numlines=-1))
 }
 
